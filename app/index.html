@@ -11,6 +11,9 @@
     <link rel='stylesheet' href='/css/style.css'>
 </head>
 <body>
+    <!-- jsDelivr :: Sortable :: Latest (https://www.jsdelivr.com/package/npm/sortablejs) -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    
     <!-- Barra de naveacion -->
     <header>
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
@@ -53,6 +56,14 @@
             <!-- Sección 1 -->
             <section id="idea">
                 <h3>IDEA</h3><hr>
+                <!-- Simple List -->
+                <div id="tareas" class="list-group">
+                    <div class="list-group-item">This is <a href="http://rubaxa.github.io/Sortable/">Sortable</a></div>
+                    <div class="list-group-item">It works with Bootstrap...</div>
+                    <div class="list-group-item">...out of the box.</div>
+                    <div class="list-group-item">It has support for touch devices.</div>
+                    <div class="list-group-item">Just drag some elements around.</div>
+                </div>
             </section>
             <!-- Sección 2 -->
             <section id="toDo">
@@ -72,8 +83,7 @@
             <h3>Tableros</h3><hr>
         </aside>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-    <script src='https://cdnjs.cloudflare.com/ajax/libs/dragula/$VERSION/dragula.min.js'></script>
+    <script src="js/script.js"></script>
 
 </body>
 </html>

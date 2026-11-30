@@ -54,3 +54,8 @@ hr{
     border-color: lightblue;
     border-style: solid;
 }
+
+.glyphicon-move {
+  cursor: move;
+  cursor: -webkit-grabbing;
+}
