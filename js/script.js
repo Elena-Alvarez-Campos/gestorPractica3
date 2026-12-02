@@ -1,12 +1,23 @@
-const tareas = document.getElementById('tareas');
-import Sortable from 'sortablejs/modular/sortable.core.esm.js';
-// Simple list
-Sortable.create(tareas, { /* options */ });
+const Sortable = require("sortablejs")
 
-
-
-new Sortable(tareas, {
-    animation: 150,
-    ghostClass: 'blue-background-class'
-});
-
+document.querySelectorAll(".list-group").forEach((columna)=>{
+    new Sortable(columna, {
+        group: "todo",
+        animation: 150,
+        draggable: "list-group-item",
+        onEnd: () => {
+            const final=[];
+            document.querySelectorAll(".list-group").forEach((lista)=>{
+                let estado = lista.dataset.estado;
+                lista.querySelectorAll(".list-group-item").forEach((elemento, indice)=>{
+                    final.push({
+                        id: elemento.dataset.id,
+                        estado: estado,
+                        posicion:indice
+                    })
+                })
+            })
+            console.log("Post-orden:", final)
+        }
+    })
+})

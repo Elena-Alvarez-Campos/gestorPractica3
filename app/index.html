@@ -12,8 +12,7 @@
 </head>
 <body>
     <!-- jsDelivr :: Sortable :: Latest (https://www.jsdelivr.com/package/npm/sortablejs) -->
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
-    
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
     <!-- Barra de naveacion -->
     <header>
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
@@ -56,17 +55,21 @@
             <section id="idea">
                 <h3>IDEA</h3><hr>
                 <!-- Simple List -->
-                <div id="tareas" class="list-group">
-                    <div class="list-group-item">This is <a href="http://rubaxa.github.io/Sortable/">Sortable</a></div>
-                    <div class="list-group-item">It works with Bootstrap...</div>
-                    <div class="list-group-item">...out of the box.</div>
-                    <div class="list-group-item">It has support for touch devices.</div>
-                    <div class="list-group-item">Just drag some elements around.</div>
+                <div class="list-group" data-estado="idea">
+                    <div class="list-group-item" draggable="true" data-id="1">This is <a href="http://rubaxa.github.io/Sortable/">Sortable</a></div>
+                    <div class="list-group-item" draggable="true" data-id="2">It works with Bootstrap...</div>
+                    <div class="list-group-item" draggable="true" data-id="3">...out of the box.</div>
+                    <div class="list-group-item" draggable="true" data-id="4">It has support for touch devices.</div>
+                    <div class="list-group-item" draggable="true" data-id="5">Just drag some elements around.</div>
                 </div>
             </section>
             <!-- Sección 2 -->
             <section id="toDo">
                 <h3>TO DO</h3><hr>
+
+                <div class="list-group" data-estado="toDo">
+                    <div class="list-group-item" draggable="true" data-id="6">This is <a href="http://rubaxa.github.io/Sortable/">Sortable</a></div>
+                    
             </section>
             <!-- Sección 3 -->
             <section id="doing">
@@ -82,7 +85,7 @@
             <h3>Tableros</h3><hr>
         </aside>
     </main>
-    <script src="js/script.js"></script>
+    <script src="/js/script.js"></script>
 
 </body>
 </html>
