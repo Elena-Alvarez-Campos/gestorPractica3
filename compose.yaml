@@ -3,7 +3,7 @@ services:
     build: 
       context: ./
       dockerfile: Dockerfile
-    container_name: gestor-p3
+    container_name: gestor
     restart: always
     ports:
       - 8080:80
