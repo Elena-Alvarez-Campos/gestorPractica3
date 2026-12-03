@@ -54,3 +54,9 @@ hr{
     border-color: lightblue;
     border-style: solid;
 }
+.columna{
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    gap: 0.25rem;
+}
