@@ -1,0 +1,20 @@
+*{
+    font-family: "Poppins", sans-serif;
+    padding: 0;
+    margin: 0;
+}
+body{
+    background-color:aliceblue;
+}
+main{
+    display: flex;
+    min-height: 95vh;
+}
+.navbar{
+    height: 5vh;
+    border-bottom: 0.15rem solid black;
+}
+.card-body textarea{
+    border-style: none;
+    width: 100%;
+}

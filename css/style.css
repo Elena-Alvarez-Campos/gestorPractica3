@@ -60,3 +60,20 @@ hr{
     height: 100vh;
     gap: 0.25rem;
 }
+.card-body textarea{
+    border-style: none;
+    width: 100%;
+}
+.card input{
+    border-style: none;
+}
+.dropstart a{
+    color: transparent;
+    text-decoration: none;
+}
+.dropstart ul li a{
+    color: black;
+}
+.list-group-item{
+    background-color: transparent;
+}
