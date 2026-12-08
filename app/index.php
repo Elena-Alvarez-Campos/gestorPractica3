@@ -1,8 +1,24 @@
 <?php
     session_start();
     if(!isset($_SESSION["nombre"])){
-    echo("INTRUSOOOO FUERA DE AQUÍ");
+    header("Location: ../app/sesion.html");
   }
+  
+?>
+<?php
+        $uri = getenv("MONGODB_URI");
+        if (!$uri) {
+            echo("no hay URI");
+            throw new RuntimeException("Falta MONGODB_URI");
+        }
+        
+        $manager = new MongoDB\Driver\Manager($uri);
+        $command = new MongoDB\Driver\Command(['ping'=> 1]);
+        $manager->executeCommand('admin', $command);
+        $postBody = json_decode(file_get_contents("php://input"), true);
+        $bulk = new MongoDB\Driver\BulkWrite;
+        $query = new MongoDB\Driver\Query([],['project'=> ['nombre'=> "fuente"]]);
+        
 ?>
 <!DOCTYPE html>
 <html lang='es'>
@@ -92,7 +108,12 @@
                 <h3>IDEA</h3><hr>
                 <!-- Simple List -->
                 <div class="columna columna-idea" data-estado="idea">
-                    
+                    <template class="plantilla-lista">
+                        <div style="display: flex; flex-direction: row;">
+                            <input type="checkbox">
+                            <input type="name" placeholder="tarea" style="width: 100%; margin-left: 0.25rem;">
+                        </div>
+                    </template>
                 </div>
             </section>
             <!-- Sección 2 -->
@@ -120,14 +141,27 @@
         <aside>
             <h3>Tableros</h3><hr>
             <ul class="list-group list-group-flush">
+                <?php
+                    //selecciona los id de los tablones del user
+                    foreach(($_SESSION["tablones"]) as $id_tablon ){
+                        //selecciona los tablenes mediante si id
+                    $rows = $manager->executeQuery('gestorDB.tablon', $query);
 
-                <a href="#" class="list-group-item active">Tablón inicial</a>
-                <a href="#" class="list-group-item">A second item</a>
-                <a href="#" class="list-group-item">A second item</a>
+                        foreach($rows as $r){
+                        if (json_decode(json_encode($r),true)["_id"]==$id_tablon) {
+                            print (
+                            '<a class="list-group-item " href="#" data-id="'.$id_tablon.'">'
+                                .json_decode(json_encode($r),true)["nombre"].
+                            '</a>');
+                        }
+                        }
+                        
+                    }
+                ?>
             </ul>
 
             <!--Crear un tablero nuevo-->
-            <a  data-bs-toggle="modal" data-bs-target="#modalTablero">
+            <a data-bs-toggle="modal" data-bs-target="#modalTablero">
                 <img src="/img/add_circle_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg">
             </a>
 
@@ -143,13 +177,14 @@
                         <form>
                             <div class="mb-3">
                                 <label for="recipient-name" class="col-form-label">Nombre tablón nuevo</label>
-                                <input type="text" class="form-control nuevoTtit" id="recipient-name">
+                                <input type="text" class="form-control titulo-tablon" id="recipient-name">
                             </div>
-                        </form>
+                        
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                             <button type="button" class="btn btn-primary creatablon" data-bs-dismiss="modal" >Añadir</button>
                         </div>
+                        </form>
                     </div>
                 </div>
             </div>
