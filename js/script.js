@@ -308,3 +308,6 @@ nueva.addEventListener("click",crearcarta);
 guardado_boton.addEventListener("click",actualizar_cartas);
 nuevotablon.addEventListener("click",crearblero);
 //nav_tablones.addEventListener("click",tablon_selecionado)
+
+let respuesta=await fetch('/php/prueba.php');
+console.log(respuesta.json());

@@ -119,7 +119,36 @@
             <!-- Sección 2 -->
             <section id="toDo">
                 <h3>TO DO</h3><hr>
-
+                <?php
+                
+                //selecciona cada id del tablón
+                /*foreach(($_SESSION["tablones"]) as $id_tablon ){
+                        //selecciona todas las tarjetas
+                    $rows1 = $manager->executeQuery('gestorDB.tarjeta', $query);
+                        //compruebacada tarjeta
+                        foreach($rows1 as $r1){
+                            //encuentra una tarea en ese tablón
+                        if (json_decode(json_encode($r1),true)["_id_tablon"]==$r1){
+                            print('
+                                <div class="card" data-id="agrt8sfrann" draggable="false">
+                                    <input placeholder="Título tarea" class="card-header">
+                                    <div class="card-body">
+                                        <textarea placeholder="Descripción tarea"></textarea>
+                                        <tbody class="lista_tareas"></tbody>
+                                    <div>
+                                    <a class="nuevatarea" draggable="false">
+                                        <img src="/img/listpoins.svg" draggable="false">
+                                    </a>
+                                    <a href="#" class="btn btn-danger borrar" draggable="false">Borrar</a>
+                                    </div>
+                                </div>'
+                            );
+                        }
+                        }
+                        
+                    }
+                */
+                ?>
                 <div class="columna" data-estado="toDo">
                     </div>
                 </div>
