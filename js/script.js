@@ -31,7 +31,6 @@ function actualiza_lista_cartas(){
                 });
             });
 }
-
 function crearcarta(){
     // document.querySelector(".columna-idea").innerHTML =
     //                 "<div class='card' draggable='true' data-id='2'>"+
@@ -271,7 +270,10 @@ function crearblero(){
 //Activar o no el tablón
 let tablon=document.querySelector(".list-group")
         tablon.addEventListener("click",function(e){
-                
+                document.querySelector(".columna-idea").innerHTML=''
+document.querySelector(".columna-toDo").innerHTML=''
+document.querySelector(".columna-doing").innerHTML=''
+document.querySelector(".columna-done").innerHTML=''
                 //console.log(e.target.dataset.id)
                 document.querySelector('article').dataset.id =e.target.dataset.id
                 document.querySelectorAll('.list-group-item').forEach((tarea_nombre)=>{
@@ -282,7 +284,108 @@ let tablon=document.querySelector(".list-group")
                     }
                 })
                 console.log(document.querySelector('article').dataset.id)
-            })
+            $.ajax({
+               type: 'POST', // Desde luego lo correcto seria GET
+                url: '/php/carga_tarjeta.php?id_tablon='+document.querySelector('article').dataset.id,
+                datatype: 'text'
+            }).done(function (response) 
+            {
+                resultado = JSON.parse(response);
+                console.log(resultado);
+            
+            for(let cada_carta of resultado){
+                //Creación elementos
+                let carta=document.createElement('div');
+                let titulo=document.createElement('input');
+                let cuerpo=document.createElement('div');
+                let contenido=document.createElement('textarea');
+                let borrabtn=document.createElement('a');
+                let bodytemplate=document.createElement('tbody');
+                let btntarea=document.createElement('a');
+                let icono_tarea=document.createElement('img')
+                let conjuntobtn=document.createElement('div');
+
+                //ajustes título
+                titulo.placeholder="Título tarea"
+                titulo.classList.add('card-header')
+                titulo.value=cada_carta.titulo;
+                //ajustes cuerpo
+                cuerpo.classList.add('card-body')
+                //ajustes contenido
+                contenido.placeholder="Descripción tarea"
+                contenido.value=cada_carta.descripcion;
+                //ajustes botón
+                borrabtn.href="#"
+                borrabtn.classList.add('btn','btn-danger', 'borrar')
+                borrabtn.textContent="Borrar"
+                //ajustes card
+                carta.classList.add('card')
+                //ajustes btn de añadir tareas
+                btntarea.classList.add('nuevatarea')
+                //ajustes icono de la tarea
+                icono_tarea.src="/img/listpoins.svg"
+                //ajustes tbody
+                bodytemplate.classList.add('lista_tareas')
+
+                //incorporar elementos
+                cuerpo.append(contenido)
+                btntarea.append(icono_tarea)
+
+                for(let cada_tarea of cada_carta.tareas){
+                    let clon_tarea=tarea_nueva()
+                    if(cada_tarea.marcado==true){
+                        clon_tarea.querySelector('input[type="checkbox').checked=true;
+                    }
+                    clon_tarea.querySelector('input[type="name').value=cada_tarea.contenido
+                    bodytemplate.append(clon_tarea)
+                }
+
+                cuerpo.append(bodytemplate)
+
+                conjuntobtn.append(btntarea)
+                conjuntobtn.append(borrabtn)
+                cuerpo.append(conjuntobtn)
+
+                carta.append(titulo)
+                carta.append(cuerpo)
+                carta.dataset.id= generarIdUnico();
+                switch (cada_carta.estado) {
+                    case "idea":
+                        document.querySelector(".columna-idea").append(carta)
+                        break;
+                    case "toDo":
+                        document.querySelector(".columna-toDo").append(carta)                        
+                        break;
+                    case "doing":
+                        document.querySelector(".columna-doing").append(carta)
+                        break;
+                    case "done":
+                        document.querySelector(".columna-done").append(carta)
+                        break;
+                    default:
+                        console.log("ERORR AL INTRODUCIR LA TARJETA AL TABLON")
+                        break;
+                }
+
+                //capacidad de borrar
+                let tareas_borrar=document.querySelectorAll(".borrar")
+                tareas_borrar.forEach((tarea)=>{
+                    tarea.addEventListener("click",function(){
+                        //carta entera
+                        tarea.parentElement.parentElement.parentElement.remove();
+                    })
+                })
+            
+            
+            
+                let tareas_engadir=document.querySelectorAll(".nuevatarea")
+            
+                tareas_engadir.forEach((tarea)=>{
+                    tarea.addEventListener("click",detector_btntarea)
+                })
+            }
+            });
+        })
 
 function borrar() {
     console.log("Adiós:(")
@@ -308,9 +411,3 @@ nueva.addEventListener("click",crearcarta);
 guardado_boton.addEventListener("click",actualizar_cartas);
 nuevotablon.addEventListener("click",crearblero);
 //nav_tablones.addEventListener("click",tablon_selecionado)
-
-async function respuestaF() {
-    let respuesta=await fetch('/php/prueba.php');
-    console.log(respuesta);
-}
-respuestaF()

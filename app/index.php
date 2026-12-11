@@ -31,6 +31,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel='stylesheet' href='/css/style.css'>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 <body>
     <header>
@@ -100,6 +101,12 @@
             </div>
         </nav>
     </header>
+    <template class="plantilla-lista">
+                        <div style="display: flex; flex-direction: row;">
+                            <input type="checkbox">
+                            <input type="name" placeholder="tarea" style="width: 100%; margin-left: 0.25rem;">
+                        </div>
+                    </template>
     <main>
         <article>
             
@@ -108,61 +115,27 @@
                 <h3>IDEA</h3><hr>
                 <!-- Simple List -->
                 <div class="columna columna-idea" data-estado="idea">
-                    <template class="plantilla-lista">
-                        <div style="display: flex; flex-direction: row;">
-                            <input type="checkbox">
-                            <input type="name" placeholder="tarea" style="width: 100%; margin-left: 0.25rem;">
-                        </div>
-                    </template>
+                    
                 </div>
             </section>
             <!-- Sección 2 -->
             <section id="toDo">
                 <h3>TO DO</h3><hr>
-                <?php
                 
-                //selecciona cada id del tablón
-                /*foreach(($_SESSION["tablones"]) as $id_tablon ){
-                        //selecciona todas las tarjetas
-                    $rows1 = $manager->executeQuery('gestorDB.tarjeta', $query);
-                        //compruebacada tarjeta
-                        foreach($rows1 as $r1){
-                            //encuentra una tarea en ese tablón
-                        if (json_decode(json_encode($r1),true)["_id_tablon"]==$r1){
-                            print('
-                                <div class="card" data-id="agrt8sfrann" draggable="false">
-                                    <input placeholder="Título tarea" class="card-header">
-                                    <div class="card-body">
-                                        <textarea placeholder="Descripción tarea"></textarea>
-                                        <tbody class="lista_tareas"></tbody>
-                                    <div>
-                                    <a class="nuevatarea" draggable="false">
-                                        <img src="/img/listpoins.svg" draggable="false">
-                                    </a>
-                                    <a href="#" class="btn btn-danger borrar" draggable="false">Borrar</a>
-                                    </div>
-                                </div>'
-                            );
-                        }
-                        }
-                        
-                    }
-                */
-                ?>
-                <div class="columna" data-estado="toDo">
+                <div class="columna columna-toDo" data-estado="toDo">
                     </div>
                 </div>
             </section>
             <!-- Sección 3 -->
             <section id="doing">
                 <h3>DOING</h3><hr>
-                <div class="columna" data-estado="doing">
+                <div class="columna columna-doing" data-estado="doing">
                 </div>
             </section>
             <!-- Sección 4 -->
             <section id="done">
                 <h3>DONE</h3><hr>
-                <div class="columna" data-estado="done">
+                <div class="columna columna-done" data-estado="done">
                 </div>
             </section>
         </article>
