@@ -32,13 +32,13 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel='stylesheet' href='/css/style.css'>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 </head>
 <body>
     <header>
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">MultiTablero</a>
-                <div>User: <?php echo($_SESSION["nombre"]) ?></div>
                 <!-- Button trigger modal -->
             <a  data-bs-toggle="modal" data-bs-target="#exampleModal">
                 <img src="/img/add_circle_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg">
@@ -75,12 +75,44 @@
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                 <li class="nav-item">
                     <a class="nav-link active guardabtn" aria-current="page" href="#">
                         <img src="/img/saveicon.svg">
                     </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active enviar_btn" aria-current="page" href="#"  data-bs-toggle="modal" data-bs-target="#modal_compartir">
+                        <img src="/img/send_icon.svg">
+                    </a>
+                    <!-- Modal -->
+                    <div class="modal fade" id="modal_compartir" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                            <div class="modal-header">
+                                <h1 class="modal-title fs-5" id="exampleModalLabel">Compartir tarea</h1>
+                            </div>
+                            <div class="modal-body">
+                                <form>
+                                    <div class="mb-3">
+                                        <label for="recipient-name" class="col-form-label">Correo del usuario</label>
+                                        <input type="email" class="form-control email_compartir". id="recipient-name">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="message-text" class="col-form-label">Tarjetas</label>
+                                        <div class="lista_tarjetas_menu">
+
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary no_compartir" data-bs-dismiss="modal">Cancelar</button>
+                                <button type="button" class="btn btn-primary comparte_tarjeta" data-bs-dismiss="modal" >Añadir</button>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
                 </li>
                 </ul>
                 <!-- perfil para salir -->
@@ -97,7 +129,6 @@
                     </ul>
                 </div>
                 
-            </div>
             </div>
         </nav>
     </header>

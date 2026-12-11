@@ -1,0 +1,68 @@
+# GESTOR DE TAREAS
+
+Este proyecto está hecho con html,css,js y php. Todos los datos se guarda en una base de datos de MongoDB con tres colecciones: user (información de los usuarios), tarjeta (información de todas las tarjetas) y tablon (información de todos los tablones).
+
+Para poder usarla es necesario utilizar el siguiente comando:
+
+`docker compose up --build -d`
+
+El `index.php` redirige el proyecto a la carpeta app, donde se encuentran las dos páginas principales: la de iniciar sesión y la del tablón.
+
+## Principales funciones
+
+### Iniciar sesión y registrarse
+
+La web cuanta con un registro que pide correo electrónico, nombre de usuario y contraseña. Si ya tienes una cuenta, se puede iniciar sesión con el nombre del usuario y la contraseña. En caso de introducir datos erróneos, muestra un alert y pide que lo vuelvas a hacer. 
+
+Al terminar el inicio/registro te redirige a la página del tablón. La sesión seguirá activa hasta pulsar el botón de "cerrar sesión" ubicado en el icono de la parte superior derecha. Esto también significa que si se cierra la pestaña en cualquier momento, la sesión sigue estando guardada.
+
+### Crear tablones
+
+Para crear un tablón hay que pulsar al + de la parte darecha en el apartado "tableros". Al pulsar en él, un modal  aparece preguntando por un nombre para el tablón. Este nombre no puede dejarse en blanco y no se va a poder modificar en el futuro, pero si que se puede poner un nombre repetido ya que tiene un identificador único que se crea a la vez que el tablón.
+
+### Crear tarjetas dentro de tablones
+
+Para crear una tarjeta hay que pulsar al + de la parte superior de la web. Al pulsar en él, un modal aparece preguntando por un nombre para la tarea y una descripción. Ambos campos se pueden dejar en blanco y se van a poder cambiar en el futuro. Se puede poner un nombre repetido ya que tiene un identificador único que se crea a la vez que el tablón.
+
+### Determinar estado de las tarjetas
+
+Las tarjetas cuantan con un sistema drag and drop importado de la librería SortableJS. Se puede cambiar el orden de las cartas y su posición simplemente agarrándolas y soltándolas en una de las columnas de estados disponibles. Estas cuentan con 4 modos: idea, to do, doing y done. 
+
+*IMPORTANTE:* Antes de cambiar o salir del tablón es necesario guardar pulsando al icono de guardado en la parte superior. Si no se hace, las cartas volverán a su posición original. 
+
+### Añadir tareas a las tarjetas
+
+Las tarjetas tienen un botón en forma de lista que permite crear tareas nuevas. Estas tareas aparecen vacías con un checkbos al lado. Los datos se pueden modificar.
+
+*IMPORTANTE:* Antes de cambiar o salir del tablón es necesario guardar pulsando al icono de guardado en la parte superior. Si no se hace, las tareas permanecerán vacías y sin marcar. 
+
+### Borrar tarjetas
+
+Las tarjetas tienen un botón de borrado. Al pulsarlo, se elimina las cartas de la base de datos y del tablón.
+
+### Modificar tarjetas con guardado manual
+
+Se puede modificar tanto el título como la descripción de las tarjetas. Una vez que se termina de modificar los datos, hay que guardarlos mediante el botón mencionado anteriormente. 
+
+### Compartir tareas
+
+Al ubicase en un tablón, se puede pulsar al botón de compartir ubicado en la parte superior izquierda. Al hacerlo, aparece un modal con un input de correo y el nombre de todas las cartas del tablón en el que se esta ubicado acompañadas de un checkbox. 
+
+Al escribir el correo del receptor y seleccionar todas las cartas de ese tablón que se quiere compartir se pulsa al botón de añadir. En caso de cambiar de opinión, se pulsa al botón de cancelar o la x superior. 
+
+## Diagramas
+
+## Problemas y soluciones
+
+En esta entrega han surgido unos cuantos errores, algunos de ellos con solución rápida y otros con bastantes complicaciones.
+
+### Problemas con soluciones 
+- Problemas con el drag and drop. Pasé un par de días con problemas con la librería del drag and drop. La raíz del problea venía de dos factores: la mala ubicación del script e importar valores y funciones que no tenían relación con el script.
+- La última actualización de php hizo que a la hora de crear la imagen de docker no se pudiera usar pecl, ya que deja de incluirlo. Resultó un problema porque era necesario para usar MongoDB. Con un poco de investigación, pude remplazar los comandos de pecl por pie.
+- La customización del `alert` parecía casi imposible. Las webs de información que encontré recomendaban usar una librería para poder modificarlos y ponerlos más vistosos.
+ La que acabé usando es Sweet Alert porque tiene unas animaciones que me gustaron mucho y la opción de qeu se muestre un gráfico de error y éxito que me gustaron mucho. Además, es muy sencilla de usar.
+
+### Problemas enrevesados
+- Por algún motivo que no logro comprender, el botón de guardar solo guarda los datos de las tarjetas nuevas. Si se cambia de tablón o se quiere cambiar una carta ya existente deja de funcionar. Mi confusión ante problema cae en que siempre se usa la misma función y siempre se llama al mismo archivo php. Mediante las herramientas de desarrollo de la web y echos, pude determinar que los datos se pasan correctamente. El fallo está en la línea del `executeBulkWrite` que no cambia ningún dato de la base de datos. Genuinamente, no acabo de entender por que.
+- El botón de borrar no termina de borrar las tarjetas en la base de datos. Por ese motivo, al borrar una carta y volver al tablón, la carta vuelve a aparecer (cada vez que se cambia el tablón saca los datos de la base de datos).  
+- El receptor de una taarea no puede aceptar o negar la petición. Cuando el emisor manda la solicitud, se añade automáticamente al usuario.

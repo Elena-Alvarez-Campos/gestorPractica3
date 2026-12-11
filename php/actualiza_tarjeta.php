@@ -38,8 +38,8 @@
                 $resultado = $manager->executeBulkWrite(
                     "gestorDB.tarjeta",
                     $bulk
-                );  throw new RuntimeException("Error al insertar datos");
-		        
+                ); 
+		        echo "Documentos modificados: " . $resultado->getModifiedCount();
 
             // } catch (Throwable $e) {
             //     http_response_code(500);
