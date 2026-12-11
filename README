@@ -50,7 +50,9 @@ Al ubicase en un tablón, se puede pulsar al botón de compartir ubicado en la p
 
 Al escribir el correo del receptor y seleccionar todas las cartas de ese tablón que se quiere compartir se pulsa al botón de añadir. En caso de cambiar de opinión, se pulsa al botón de cancelar o la x superior. 
 
-## Diagramas
+## Diagrama
+
+![Diagrama](/img/Diagrama.png)
 
 ## Problemas y soluciones
 
@@ -64,5 +66,6 @@ En esta entrega han surgido unos cuantos errores, algunos de ellos con solución
 
 ### Problemas enrevesados
 - Por algún motivo que no logro comprender, el botón de guardar solo guarda los datos de las tarjetas nuevas. Si se cambia de tablón o se quiere cambiar una carta ya existente deja de funcionar. Mi confusión ante problema cae en que siempre se usa la misma función y siempre se llama al mismo archivo php. Mediante las herramientas de desarrollo de la web y echos, pude determinar que los datos se pasan correctamente. El fallo está en la línea del `executeBulkWrite` que no cambia ningún dato de la base de datos. Genuinamente, no acabo de entender por que.
-- El botón de borrar no termina de borrar las tarjetas en la base de datos. Por ese motivo, al borrar una carta y volver al tablón, la carta vuelve a aparecer (cada vez que se cambia el tablón saca los datos de la base de datos).  
-- El receptor de una taarea no puede aceptar o negar la petición. Cuando el emisor manda la solicitud, se añade automáticamente al usuario.
+- El botón de borrar no termina de borrar las tarjetas en la base de datos. Por ese motivo, al borrar una carta y volver al tablón, la carta vuelve a aparecer (cada vez que se cambia el tablón saca los datos de la base de datos). Esto también pasa cuando se comparten las tareas, eso significa que los tablones se comparten, pero aparecen vacíos. Además, el invitado tiene el control total de las tareas.
+- La idea original era comprobar si el usuario de la sesión es el mismo que aquel al que se le comparten las tareas. En caso de que no fuera así, los inputs aparecerían bloqueados (como se hace para listar las cartas en el menú de comartir) y se qutaría la habilidad de drag and drop de la carta. En la base de datos se sigue guardando el creador del tablón. El usuario al que le comparten las tareas tendría el mismo tablón pero sin poder ver ciertas cartas. 
+- El receptor de una tarea no puede aceptar o negar la petición. Cuando el emisor manda la solicitud, se añade automáticamente al usuario.

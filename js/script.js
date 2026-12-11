@@ -421,7 +421,7 @@ document.querySelector(".enviar_btn").addEventListener("click",mostrar_tarjetas)
 
 async function compartir_tarjetas(){
     if((document.querySelector('article').dataset.id)==null){
-        let cosa=await swal("NO SE HA SELECCIONADO NINGÚN TABLÓN","Crea y selecciona un tabón antes de nada",'error')
+        await swal("NO SE HA SELECCIONADO NINGÚN TABLÓN","Crea y selecciona un tabón antes de nada",'error')
 
     }else{
         let lista=document.querySelector(".lista_tarjetas_menu");
@@ -434,9 +434,14 @@ async function compartir_tarjetas(){
         }
         let jsoncompartir={
             "email":document.querySelector('.email_compartir').value,
-            "cartas":compartir
+            "cartas":compartir,
+            "tablon":document.querySelector('article').dataset.id
         }
         console.log(jsoncompartir)
+        fetch('/php/compartir_tarjeta.php',{
+            method: 'POST',
+            body: JSON.stringify(jsoncompartir)
+        })
         limpiar_modal()
     }
 }

@@ -3,8 +3,8 @@
     padding: 0;
     margin: 0;
 }
-body{
-    background-color:aliceblue;
+#hero_inicio{
+    background-image: linear-gradient(to right,#FFB6C1,lightgoldenrodyellow,lightblue,lightgreen);
 }
 #idea{
     background-color: lightpink;
@@ -76,4 +76,65 @@ hr{
 }
 .list-group-item{
     background-color: transparent;
+}
+.btn-primary{
+    background-color: #90EE90;
+    color: black;
+    border: 0.1rem solid black;
+    border-radius: 0.2rem;
+}
+.btn-primary:hover{
+    background-color: black;
+    color: #90EE90;
+    border: 0.1rem solid #90EE90;
+    border-radius: 0.2rem;
+}
+.btn-secondary{
+    background-color: #FFB6C1;
+    color: black;
+    border: 0.1rem solid black;
+    border-radius: 0.2rem;
+}
+.btn-secondary:hover{
+    background-color: black;
+    color: #FFB6C1;
+    border: 0.1rem solid #FFB6C1;
+    border-radius: 0.2rem;
+}
+.card{
+    border: 0.1rem solid black;
+    border-radius: 0.2rem;
+
+}
+.btn-danger{
+    background-color: #FFB6C1;
+    color: black;
+    border: 0.1rem solid black;
+    border-radius: 0.2rem;
+}
+.btn-danger:hover{
+    background-color: black;
+    color: #FFB6C1;
+    border: 0.1rem solid #FFB6C1;
+    border-radius: 0.2rem;
+}
+.list-group-item.active{
+    background-color: #FFB6C1 !important;
+    color: black;
+    border: 0.1rem solid black;
+
+}
+#hero_inicio{
+    padding: 0 10rem;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+input{
+    color: black;
+    border: 0.1rem solid black !important;
+
+}
+.tableros_aside{
+    background-color: white;
 }

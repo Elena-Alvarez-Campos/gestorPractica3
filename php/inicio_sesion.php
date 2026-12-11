@@ -36,7 +36,8 @@
                 }
             }
     if($encontrado==false){echo 'Se han introducido datos incorrectos';
-        echo "<script>alert('has introducido mal los datos');window.location.href='/app/sesion.html';</script>";
+        echo "<script src='https://unpkg.com/sweetalert/dist/sweetalert.min.js'></script>";
+        echo "<script>async function a(){await swal('has introducido mal los datos');window.location.href='/app/sesion.html';}a();</script>";
     }
     exit();
 ?>
